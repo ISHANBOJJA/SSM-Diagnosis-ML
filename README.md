@@ -1,7 +1,4 @@
-ALL CREDIT GOES TO ISHAN BOJJA AND AADARSH TALEPPADY
-
-
-
+ISHAN BOJJA AND AADARSH TALEPPADY
 
 Superficial Spreading Melanoma (SSM) Detection using Machine Learning
 Overview
