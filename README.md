@@ -98,5 +98,5 @@ Web or desktop interface for easier use
 
 Disclaimer
 
-⚠️ This project is for educational and research purposes only.
+This project is for research purposes only.
 It is not approved for clinical use and should not be used to make medical decisions.
