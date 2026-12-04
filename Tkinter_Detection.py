@@ -276,14 +276,14 @@ def diagnose():
     write_output(f"Threshold Used: {last_threshold}", "info")
     write_output("")
     if last_pred == 1:
-        write_output("⚠ DIAGNOSIS: Superficial-Spreading-Melanoma (SSM)", "diagnosis_ssm")
+        write_output("DIAGNOSIS: Superficial-Spreading-Melanoma (SSM)", "diagnosis_ssm")
         write_output("")
         write_output("⚕ Action Required: Seek professional medical evaluation.", "warning")
     else:
         write_output("✓ DIAGNOSIS: NOT_SSM", "diagnosis_not_ssm")
 diagnose_btn = ttk.Button(
     action_frame,
-    text="📋 Show Diagnosis",
+    text="Show Diagnosis",
     command=diagnose,
     style='Success.TButton'
 )
@@ -388,7 +388,7 @@ version_label = tk.Label(
 )
 version_label.pack(side="right", padx=15)
 print("=" * 70)
-print("⚠  MEDICAL DISCLAIMER")
+print("MEDICAL DISCLAIMER")
 print("=" * 70)
 print("This tool is for research purposes only.")
 print("Always consult qualified medical professionals for diagnosis.")
