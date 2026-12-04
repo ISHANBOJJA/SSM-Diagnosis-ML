@@ -95,7 +95,7 @@ def evaluate_and_threshold(model, test_data):
         print(f"{k}: {v:.4f}")
     probs = model.predict(test_data).ravel()
     y_true = test_data.classes.astype(int)
-    print("\n=== Threshold Sweep (choose your cutoff) ===")
+    print("\nThreshold Sweep (choose your cutoff)")
     for t in [0.30, 0.40, 0.50, 0.60, 0.70, 0.80]:
         y_pred = (probs >= t).astype(int)
         acc = accuracy_score(y_true, y_pred)
@@ -105,7 +105,7 @@ def evaluate_and_threshold(model, test_data):
     y_pred_05 = (probs >= 0.50).astype(int)
     cm = confusion_matrix(y_true, y_pred_05)
     tn, fp, fn, tp = cm.ravel()
-    print("\n=== Confusion Matrix @ threshold=0.50 ===")
+    print("\nConfusion Matrix @ threshold=0.50")
     print("TN (correct NOT_SSM):", tn)
     print("FP (NOT_SSM predicted SSM):", fp)
     print("FN (SSM missed):", fn)
@@ -125,7 +125,7 @@ def main():
         ReduceLROnPlateau(monitor="val_loss", factor=0.5, patience=2, min_lr=1e-6),
         ModelCheckpoint("best_SSM_detector.keras", monitor="val_loss", save_best_only=True)
     ]
-    print("\n=== Training Stage 1: Head Only ===")
+    print("\nTraining Stage 1: Head Only")
     model.fit(
         train_data,
         validation_data=valid_data,
@@ -133,7 +133,7 @@ def main():
         class_weight=class_weight,
         callbacks=callbacks
     )
-    print("\n=== Training Stage 2: Fine-tuning (REAL) ===")
+    print("\nTraining Stage 2: Fine-tuning (REAL)")
     base_model.trainable = True
     for layer in base_model.layers:
         if isinstance(layer, tf.keras.layers.BatchNormalization):
@@ -145,7 +145,7 @@ def main():
     trainable_params_stage2 = count_trainable_params(model)
     print("Trainable params (Stage 2):", trainable_params_stage2)
     if trainable_params_stage2 < 50000:
-        print("WARNING: Trainable params still very low. Lower FREEZE_UP_TO (e.g., 150 or 100) to fine-tune more.")
+        print("Warning: Trainable params still very low. Lower FREEZE_UP_TO (ex.150 or 100) to fine-tune more.")
     model.fit(
         train_data,
         validation_data=valid_data,
